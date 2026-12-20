@@ -3,21 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080713">
-<title>NOVA WebDesign</title>
+<meta name="theme-color" content="#070711">
+<meta name="description" content="NOVA WebDesign — Modern websites and creative digital experiences.">
+<title>NOVA WebDesign | Your Vision, Our Design</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://i.imgur.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
 <style>
 :root {
-  --bg:#080713;
-  --surface:#121020;
-  --surface2:#19152c;
+  --bg:#070711;
+  --card:rgba(20,20,38,.82);
   --text:#fff;
-  --muted:#aaa5bf;
+  --muted:#aaa9c1;
   --purple:#a855f7;
   --blue:#328cff;
-  --border:rgba(255,255,255,.1);
+  --border:rgba(255,255,255,.12);
 }
 
 * {
@@ -32,21 +35,11 @@ body {
   color:var(--text);
   font-family:Inter,sans-serif;
   overflow-x:hidden;
-  transition:.4s;
 }
 
 body.ar {
-  direction:rtl;
   font-family:Cairo,sans-serif;
-}
-
-body.light {
-  --bg:#f5f3ff;
-  --surface:#fff;
-  --surface2:#eeebfa;
-  --text:#171329;
-  --muted:#69647b;
-  --border:rgba(0,0,0,.12);
+  direction:rtl;
 }
 
 a {
@@ -54,36 +47,112 @@ a {
   text-decoration:none;
 }
 
-button,input,textarea,select {
+button {
   font:inherit;
+  cursor:pointer;
 }
 
-button { cursor:pointer; }
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline:2px solid #c084fc;
+  outline-offset:4px;
+}
 
-.background-lights {
+::selection {
+  background:#a855f7;
+  color:white;
+}
+
+/* BACKGROUND */
+
+.background {
   position:fixed;
   inset:0;
-  overflow:hidden;
-  pointer-events:none;
-  z-index:-2;
+  z-index:-5;
+  background:
+    linear-gradient(180deg,rgba(5,5,15,.58),rgba(5,5,15,.94)),
+    url("https://i.imgur.com/cnNthem.jpeg") center/cover no-repeat;
+  animation:bgZoom 25s ease-in-out infinite alternate;
 }
 
-.light-orb {
+.background::after {
+  content:"";
   position:absolute;
-  width:420px;
-  height:420px;
-  border-radius:50%;
-  filter:blur(120px);
-  opacity:.22;
-  animation:orbMove 13s infinite alternate;
+  inset:0;
+  background:linear-gradient(
+    120deg,
+    rgba(100,30,180,.16),
+    transparent,
+    rgba(20,100,255,.14)
+  );
 }
 
-.orb-one { background:#8b2cff;top:-160px;left:-150px; }
-.orb-two { background:#087bff;right:-160px;top:45%;animation-delay:-5s; }
-.orb-three { background:#5d19b8;bottom:-200px;left:35%;animation-delay:-8s; }
+@keyframes bgZoom {
+  from {transform:scale(1)}
+  to {transform:scale(1.10)}
+}
 
-@keyframes orbMove {
-  to { transform:translate(100px,100px) scale(1.3); }
+.glow {
+  position:fixed;
+  width:400px;
+  height:400px;
+  border-radius:50%;
+  filter:blur(110px);
+  opacity:.22;
+  z-index:-3;
+  pointer-events:none;
+  animation:glowMove 12s ease-in-out infinite alternate;
+}
+
+.glow.one {
+  background:#9b35ff;
+  top:5%;
+  left:-180px;
+}
+
+.glow.two {
+  background:#176bff;
+  right:-180px;
+  bottom:5%;
+  animation-delay:-5s;
+}
+
+@keyframes glowMove {
+  to {transform:translate(100px,80px) scale(1.3)}
+}
+
+/* PARTICLES */
+
+#particles {
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  pointer-events:none;
+  overflow:hidden;
+}
+
+.particle {
+  position:absolute;
+  background:#c9a0ff;
+  border-radius:50%;
+  opacity:0;
+  box-shadow:0 0 12px #a855f7;
+  animation:particleFloat linear infinite;
+}
+
+@keyframes particleFloat {
+  0% {
+    transform:translateY(100vh);
+    opacity:0;
+  }
+  15% {opacity:.7}
+  85% {opacity:.4}
+  100% {
+    transform:translateY(-100px) translateX(60px);
+    opacity:0;
+  }
 }
 
 /* LOADER */
@@ -91,25 +160,117 @@ button { cursor:pointer; }
 #loader {
   position:fixed;
   inset:0;
-  background:#080713;
+  background:
+    radial-gradient(circle at center,rgba(112,42,190,.24),transparent 45%),
+    #070711;
   z-index:9999;
   display:grid;
   place-items:center;
-  transition:opacity .7s;
+  overflow:hidden;
+  transition:opacity .8s ease,visibility .8s ease;
+}
+
+.loader-content {
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:18px;
+  animation:introReveal 1.1s ease both;
 }
 
 .loader-logo {
-  color:white;
-  font-size:45px;
+  font-size:clamp(55px,12vw,85px);
   font-weight:900;
-  letter-spacing:9px;
-  animation:pulse 1s infinite alternate;
+  letter-spacing:12px;
+  text-shadow:0 0 35px rgba(168,85,247,.55);
+  animation:logoPulse 2s ease-in-out infinite alternate;
 }
 
-.loader-logo span { color:var(--purple); }
+.loader-logo span,
+.logo span {
+  color:var(--purple);
+}
 
-@keyframes pulse {
-  to { opacity:.35;transform:scale(1.08); }
+.loader-content p {
+  font-size:10px;
+  letter-spacing:4px;
+  color:#aaa9c1;
+}
+
+.loader-track {
+  width:210px;
+  height:3px;
+  border-radius:20px;
+  background:rgba(255,255,255,.1);
+  overflow:hidden;
+}
+
+.loader-progress {
+  height:100%;
+  width:100%;
+  background:linear-gradient(90deg,#9333ea,#328cff,#c084fc);
+  transform:scaleX(0);
+  transform-origin:left;
+  animation:loadProgress 2s ease forwards;
+  box-shadow:0 0 15px #a855f7;
+}
+
+.loading-text {
+  font-size:9px;
+  letter-spacing:3px;
+  color:#8e83a8;
+}
+
+.loader-orbit {
+  position:absolute;
+  width:190px;
+  height:190px;
+  border:1px solid rgba(168,85,247,.18);
+  border-radius:50%;
+  animation:orbitSpin 8s linear infinite;
+}
+
+.loader-orbit::before {
+  content:"";
+  position:absolute;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#b77aff;
+  box-shadow:0 0 18px #a855f7;
+  top:20px;
+  left:25px;
+}
+
+@keyframes loadProgress {
+  to {transform:scaleX(1)}
+}
+
+@keyframes logoPulse {
+  from {
+    opacity:.7;
+    text-shadow:0 0 12px #9333ea;
+  }
+  to {
+    opacity:1;
+    text-shadow:0 0 40px #9333ea,0 0 70px #2563eb;
+  }
+}
+
+@keyframes orbitSpin {
+  to {transform:rotate(360deg)}
+}
+
+@keyframes introReveal {
+  from {
+    opacity:0;
+    transform:translateY(25px) scale(.94);
+  }
+  to {
+    opacity:1;
+    transform:translateY(0) scale(1);
+  }
 }
 
 /* HEADER */
@@ -119,223 +280,236 @@ header {
   top:0;
   left:0;
   width:100%;
-  z-index:1000;
+  padding:17px 7%;
   display:flex;
-  align-items:center;
   justify-content:space-between;
-  padding:18px 7%;
-  background:rgba(8,7,19,.85);
+  align-items:center;
+  z-index:1000;
+  background:rgba(7,7,17,.76);
   backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
   border-bottom:1px solid var(--border);
-}
-
-body.light header {
-  background:rgba(245,243,255,.88);
 }
 
 .logo {
   font-size:27px;
   font-weight:900;
   letter-spacing:3px;
+  white-space:nowrap;
 }
-
-.logo span { color:var(--purple); }
 
 nav {
   display:flex;
-  align-items:center;
   gap:25px;
+  align-items:center;
 }
 
 nav a {
   font-size:13px;
-  font-weight:600;
   color:var(--muted);
   transition:.3s;
 }
 
-nav a:hover { color:var(--purple); }
-
-.header-actions {
-  display:flex;
-  gap:9px;
-  align-items:center;
+nav a:hover {
+  color:#c084fc;
 }
 
-.icon-btn {
+.actions {
+  display:flex;
+  gap:8px;
+}
+
+.small-btn {
+  padding:9px 12px;
   border:1px solid var(--border);
-  background:var(--surface);
-  color:var(--text);
   border-radius:10px;
-  padding:10px 12px;
+  background:rgba(255,255,255,.05);
+  color:white;
   transition:.3s;
 }
 
-.icon-btn:hover {
+.small-btn:hover {
   border-color:var(--purple);
   transform:translateY(-2px);
 }
 
-.menu-btn { display:none; }
-
-/* SOUND BUTTON */
-
-#soundBtn {
-  position:fixed;
-  top:95px;
-  right:23px;
-  width:49px;
-  height:49px;
-  z-index:2000;
-  border:1px solid rgba(255,255,255,.2);
-  border-radius:50%;
-  background:linear-gradient(135deg,#9333ea,#2563eb);
-  color:white;
-  font-size:20px;
-  box-shadow:0 0 25px rgba(147,51,234,.5);
-  transition:.3s;
+#menuBtn {
+  display:none;
 }
 
-#soundBtn:hover { transform:scale(1.12); }
-
-body.ar #soundBtn {
-  right:auto;
-  left:23px;
-}
-
-/* GENERAL */
+/* HERO */
 
 section {
   padding:110px 8%;
   position:relative;
+  scroll-margin-top:80px;
 }
 
-.section-heading {
+.hero {
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
   text-align:center;
-  margin-bottom:55px;
+  padding-top:150px;
+  isolation:isolate;
 }
 
-.eyebrow {
-  display:inline-block;
+.hero::before {
+  content:"";
+  position:absolute;
+  width:320px;
+  height:320px;
+  border-radius:50%;
+  background:#8538ff;
+  filter:blur(150px);
+  opacity:.15;
+  z-index:-1;
+  animation:heroGlow 7s ease-in-out infinite alternate;
+}
+
+@keyframes heroGlow {
+  to {
+    transform:translate(100px,-40px) scale(1.5);
+    opacity:.3;
+  }
+}
+
+.hero .tag,
+.hero h1,
+.hero p,
+.hero .buttons,
+.hero-bottom {
+  opacity:0;
+  animation:heroEntrance 1s cubic-bezier(.2,.8,.2,1) forwards;
+}
+
+.hero .tag {animation-delay:.15s}
+.hero h1 {animation-delay:.35s}
+.hero p {animation-delay:.55s}
+.hero .buttons {animation-delay:.75s}
+.hero-bottom {animation-delay:1s}
+
+@keyframes heroEntrance {
+  from {
+    opacity:0;
+    transform:translateY(35px);
+    filter:blur(8px);
+  }
+  to {
+    opacity:1;
+    transform:translateY(0);
+    filter:blur(0);
+  }
+}
+
+.tag {
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  padding:10px 18px;
   border:1px solid rgba(168,85,247,.4);
+  border-radius:40px;
   background:rgba(168,85,247,.09);
-  color:#c69bff;
-  padding:9px 17px;
-  border-radius:50px;
+  color:#d2aaff;
   font-size:11px;
-  font-weight:800;
   letter-spacing:2px;
-  margin-bottom:20px;
+  margin-bottom:27px;
 }
 
-.section-heading h2 {
-  font-size:clamp(30px,5vw,48px);
-  margin-bottom:13px;
-}
-
-.section-heading p {
-  color:var(--muted);
-  line-height:1.8;
+.hero h1 {
+  font-size:clamp(45px,8vw,91px);
+  font-weight:900;
+  line-height:1.13;
+  max-width:1000px;
+  letter-spacing:-3px;
 }
 
 .gradient {
-  background:linear-gradient(100deg,#a855f7,#328cff,#d18cff);
+  background:linear-gradient(90deg,#c084fc,#4f9dff,#d18aff);
   background-size:200%;
-  -webkit-background-clip:text;
-  background-clip:text;
   color:transparent;
-  animation:gradientFlow 5s linear infinite;
+  background-clip:text;
+  -webkit-background-clip:text;
+  animation:gradient 5s linear infinite;
 }
 
-@keyframes gradientFlow {
-  to { background-position:200%; }
+@keyframes gradient {
+  to {background-position:200%}
+}
+
+.hero p {
+  max-width:630px;
+  margin:26px auto;
+  line-height:1.9;
+  color:var(--muted);
+  font-size:15px;
+}
+
+.buttons {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:15px;
+  margin-top:20px;
 }
 
 .btn {
   display:inline-flex;
   justify-content:center;
   align-items:center;
-  gap:9px;
-  border-radius:11px;
-  padding:14px 25px;
-  border:1px solid var(--border);
+  gap:10px;
+  padding:15px 27px;
+  border-radius:12px;
+  font-weight:700;
   font-size:14px;
-  font-weight:800;
-  transition:.3s;
+  transition:.35s;
+  border:1px solid var(--border);
 }
 
-.btn-primary {
+.primary {
   background:linear-gradient(110deg,#9333ea,#2563eb);
   color:white;
-  border:none;
-  box-shadow:0 8px 30px rgba(147,51,234,.25);
+  border:0;
+  box-shadow:0 0 25px rgba(147,51,234,.25);
 }
 
-.btn-primary:hover {
-  transform:translateY(-5px);
-  box-shadow:0 12px 38px rgba(147,51,234,.5);
+.primary:hover {
+  transform:translateY(-5px) scale(1.03);
+  box-shadow:0 0 40px rgba(147,51,234,.55);
 }
 
-.btn-outline:hover {
-  border-color:var(--purple);
-  color:var(--purple);
-  transform:translateY(-4px);
-}
-
-/* HERO */
-
-.hero {
-  min-height:100vh;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:center;
-  text-align:center;
-  padding-top:150px;
-}
-
-.hero h1 {
-  max-width:1000px;
-  font-size:clamp(43px,8vw,88px);
-  font-weight:900;
-  line-height:1.08;
-  letter-spacing:-3px;
-  animation:heroIn 1s ease both;
-}
-
-@keyframes heroIn {
-  from { opacity:0;transform:translateY(30px); }
-  to { opacity:1;transform:translateY(0); }
-}
-
-.hero-description {
-  color:var(--muted);
-  max-width:620px;
-  line-height:1.9;
-  margin:25px auto;
-  font-size:15px;
-}
-
-.hero-buttons {
-  display:flex;
-  flex-wrap:wrap;
-  gap:14px;
-  justify-content:center;
-}
-
-.hero-note {
+.hero-bottom {
   margin-top:75px;
   font-size:11px;
-  letter-spacing:4px;
-  color:var(--muted);
-  animation:float 3s infinite ease-in-out;
+  letter-spacing:5px;
+  color:#aaa9c1;
+  animation:heroEntrance 1s ease 1s forwards,float 3s ease-in-out 2s infinite;
 }
 
 @keyframes float {
-  50% { transform:translateY(-10px); }
+  50% {transform:translateY(-10px)}
 }
 
-/* CARDS */
+/* SECTION TITLES */
+
+.section-title {
+  text-align:center;
+  margin-bottom:55px;
+}
+
+.section-title h2 {
+  font-size:clamp(30px,5vw,48px);
+  margin-bottom:12px;
+}
+
+.section-title p {
+  color:var(--muted);
+  line-height:1.8;
+}
+
+/* GRID AND CARDS */
 
 .grid {
   display:grid;
@@ -344,187 +518,183 @@ section {
 }
 
 .card {
-  min-width:0;
-  background:linear-gradient(145deg,var(--surface),var(--surface2));
-  border:1px solid var(--border);
-  border-radius:19px;
-  padding:29px;
-  transition:.35s;
+  position:relative;
   overflow:hidden;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:30px;
+  backdrop-filter:blur(15px);
+  -webkit-backdrop-filter:blur(15px);
+  transition:.4s;
+}
+
+.card::before {
+  content:"";
+  position:absolute;
+  top:0;
+  left:-120%;
+  width:80%;
+  height:1px;
+  background:linear-gradient(90deg,transparent,#b77aff,transparent);
+  transition:.7s;
+  pointer-events:none;
+}
+
+.card:hover::before {
+  left:120%;
 }
 
 .card:hover {
-  transform:translateY(-9px);
-  border-color:rgba(168,85,247,.75);
-  box-shadow:0 18px 50px rgba(126,55,230,.16);
+  transform:translateY(-8px);
+  border-color:rgba(168,85,247,.65);
+  box-shadow:0 20px 55px rgba(110,50,220,.15);
 }
 
 .card-icon {
   font-size:34px;
+  color:#c084fc;
   margin-bottom:20px;
 }
 
 .card h3 {
   font-size:20px;
-  margin-bottom:12px;
+  margin-bottom:13px;
 }
 
 .card p {
+  font-size:14px;
   color:var(--muted);
   line-height:1.8;
-  font-size:14px;
 }
 
-/* PRICING */
-
-.price {
-  font-size:43px;
-  font-weight:900;
-  margin:22px 0;
-}
-
-.price small {
-  font-size:13px;
-  color:var(--muted);
-  font-weight:500;
-}
-
-.card ul {
-  list-style:none;
-  margin:20px 0 27px;
-}
-
-.card li {
-  color:var(--muted);
-  font-size:13px;
-  margin:15px 0;
-}
-
-.card li::before {
-  content:"✓";
-  color:var(--purple);
-  font-weight:900;
-  margin-right:10px;
-}
-
-body.ar .card li::before {
-  margin-right:0;
-  margin-left:10px;
-}
-
-.featured {
-  border-color:var(--purple);
-  box-shadow:0 0 35px rgba(168,85,247,.13);
-}
-
-.popular-label {
-  display:inline-block;
-  background:linear-gradient(100deg,#9333ea,#2563eb);
-  color:white;
-  padding:6px 12px;
-  font-size:10px;
-  border-radius:30px;
-  margin-bottom:15px;
-}
-
-/* PORTFOLIO IMAGES */
+/* PORTFOLIO */
 
 .portfolio-card {
   padding:0;
   cursor:pointer;
+  border-radius:20px;
   overflow:hidden;
+  background:rgba(15,15,32,.9);
+  isolation:isolate;
 }
 
 .portfolio-image {
+  position:relative;
   width:100%;
-  height:auto;
-  background:#070610;
-  display:block;
+  aspect-ratio:16/10;
   overflow:hidden;
-  border-radius:18px 18px 0 0;
+  background:
+    radial-gradient(circle at center,#38205d,#101020);
 }
 
-.portfolio-image img {
+.portfolio-card img {
   display:block;
   width:100%;
-  height:auto;
-  max-height:550px;
-  object-fit:contain;
-  transition:transform .5s;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  transition:transform .7s ease,filter .5s ease;
 }
 
-.portfolio-card:hover .portfolio-image img {
-  transform:scale(1.02);
+.portfolio-card:hover img {
+  transform:scale(1.07);
+  filter:brightness(1.1);
 }
 
-.portfolio-info { padding:23px; }
-.portfolio-info h3 { margin-bottom:10px; }
+.portfolio-image::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+    180deg,
+    transparent 55%,
+    rgba(7,7,17,.3)
+  );
+  pointer-events:none;
+}
+
+.portfolio-info {
+  padding:22px;
+  text-align:left;
+}
+
+.portfolio-info h3 {
+  font-size:19px;
+  margin-bottom:9px;
+}
+
+.portfolio-info p {
+  color:var(--muted);
+  font-size:13px;
+}
+
+body.ar .portfolio-info {
+  text-align:right;
+}
 
 /* ABOUT */
 
 .about-box {
   max-width:900px;
   margin:auto;
-  text-align:center;
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:22px;
   padding:50px 35px;
+  text-align:center;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:24px;
+  backdrop-filter:blur(15px);
+  -webkit-backdrop-filter:blur(15px);
 }
 
 .about-box p {
   color:var(--muted);
   line-height:2;
-  margin:20px auto;
-  max-width:700px;
+  margin-top:23px;
 }
 
 /* FAQ */
 
-.faq-list {
-  max-width:800px;
-  margin:auto;
-}
-
 .faq-item {
-  background:var(--surface);
+  max-width:800px;
+  margin:14px auto;
+  background:var(--card);
   border:1px solid var(--border);
-  border-radius:13px;
-  margin-bottom:13px;
+  border-radius:14px;
   overflow:hidden;
 }
 
 .faq-question {
   width:100%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:20px;
-  color:var(--text);
+  padding:21px;
   background:transparent;
-  border:none;
+  border:0;
+  color:white;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
   text-align:start;
   font-weight:700;
+  gap:15px;
+}
+
+.faq-question i {
+  color:#c084fc;
+  flex-shrink:0;
 }
 
 .faq-answer {
   max-height:0;
   overflow:hidden;
-  padding:0 20px;
+  padding:0 21px;
   color:var(--muted);
   line-height:1.8;
-  font-size:14px;
-  transition:.35s;
+  transition:max-height .4s ease,padding .4s ease;
 }
 
 .faq-item.active .faq-answer {
   max-height:180px;
-  padding:0 20px 20px;
-}
-
-.faq-symbol {
-  color:var(--purple);
-  font-size:22px;
+  padding:0 21px 20px;
 }
 
 /* CONTACT */
@@ -533,199 +703,48 @@ body.ar .card li::before {
   max-width:700px;
   margin:auto;
   padding:35px;
-  border-radius:20px;
+  background:var(--card);
   border:1px solid var(--border);
-  background:var(--surface);
+  border-radius:22px;
+  backdrop-filter:blur(15px);
+  -webkit-backdrop-filter:blur(15px);
 }
 
-.field { margin-bottom:13px; }
-
-.field label {
-  display:block;
-  margin-bottom:8px;
-  font-size:13px;
-  color:var(--muted);
-}
-
-input,textarea,select {
+input,
+textarea {
   width:100%;
   padding:15px;
-  background:var(--bg);
-  color:var(--text);
+  margin:9px 0;
   border:1px solid var(--border);
   border-radius:10px;
+  background:#101020;
+  color:white;
+  font-family:inherit;
   outline:none;
-  transition:border .3s;
 }
 
-input:focus,textarea:focus,select:focus {
+input:focus,
+textarea:focus {
   border-color:var(--purple);
+  box-shadow:0 0 12px rgba(168,85,247,.15);
 }
 
 textarea {
-  min-height:125px;
+  min-height:130px;
   resize:vertical;
 }
 
-.contact-box button { width:100%; }
-
-/* INSTAGRAM BUTTON */
-
-.instagram-btn {
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:10px;
-  padding:14px 24px;
-  margin-top:20px;
-  border-radius:12px;
-  color:white;
-  font-weight:800;
-  background:linear-gradient(110deg,#833ab4,#fd1d1d,#fcb045);
-  box-shadow:0 8px 28px rgba(180,50,150,.2);
-  transition:.3s;
-}
-
-.instagram-btn:hover {
-  transform:translateY(-5px);
-  box-shadow:0 12px 35px rgba(180,50,150,.4);
-}
-
-/* FOOTER */
-
-footer {
-  padding:45px 8%;
-  border-top:1px solid var(--border);
-  text-align:center;
-  color:var(--muted);
-  font-size:13px;
-}
-
-footer .logo {
-  color:var(--text);
-  margin-bottom:12px;
-}
-
-.footer-social {
-  margin:18px 0;
-  color:#c69bff;
-}
-
-/* FLOATING BUTTONS */
-
-.floating-btn {
-  position:fixed;
-  z-index:1500;
-  width:49px;
-  height:49px;
-  border:none;
-  border-radius:50%;
-  color:white;
-  background:linear-gradient(130deg,#9333ea,#2563eb);
-  box-shadow:0 0 25px rgba(147,51,234,.4);
-  font-size:20px;
-  transition:.3s;
-}
-
-.floating-btn:hover { transform:scale(1.12); }
-
-#topBtn {
-  right:23px;
-  bottom:25px;
-  display:none;
-}
-
-/* ASSISTANT */
-
-#assistant {
-  position:fixed;
-  right:23px;
-  bottom:90px;
-  z-index:1500;
-}
-
-#assistantBtn {
-  width:55px;
-  height:55px;
-  border:none;
-  border-radius:50%;
-  color:white;
-  background:linear-gradient(130deg,#9333ea,#2563eb);
-  font-size:23px;
-  box-shadow:0 0 30px rgba(147,51,234,.5);
-  animation:assistantPulse 2s infinite;
-}
-
-@keyframes assistantPulse {
-  50% { box-shadow:0 0 0 12px rgba(147,51,234,0); }
-}
-
-#chatBox {
-  display:none;
-  position:absolute;
-  right:0;
-  bottom:68px;
-  width:min(310px,85vw);
-  padding:20px;
-  border-radius:17px;
-  border:1px solid var(--border);
-  background:var(--surface);
-}
-
-#chatBox h3 { margin-bottom:12px; }
-
-#chatBox p {
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.7;
-  margin-bottom:10px;
-}
-
-#chatBox .btn {
+.contact-box button {
   width:100%;
-  margin-top:10px;
+  margin-top:13px;
 }
 
-/* IMAGE MODAL */
-
-#imageModal {
-  position:fixed;
-  inset:0;
-  z-index:5000;
-  background:rgba(0,0,0,.94);
-  display:none;
-  align-items:center;
-  justify-content:center;
-  padding:25px;
-}
-
-#imageModal img {
-  max-width:95%;
-  max-height:88vh;
-  object-fit:contain;
-  border-radius:14px;
-  border:1px solid rgba(168,85,247,.6);
-}
-
-#closeModal {
-  position:absolute;
-  top:25px;
-  right:25px;
-  width:43px;
-  height:43px;
-  border:none;
-  border-radius:50%;
-  background:white;
-  color:black;
-  font-size:23px;
-}
-
-/* ANIMATIONS */
+/* REVEAL */
 
 .reveal {
   opacity:0;
-  transform:translateY(35px);
-  transition:opacity .8s,transform .8s;
+  transform:translateY(30px);
+  transition:opacity .8s ease,transform .8s ease;
 }
 
 .reveal.show {
@@ -733,76 +752,256 @@ footer .logo {
   transform:translateY(0);
 }
 
-/* RESPONSIVE */
+/* FOOTER */
 
-@media(max-width:950px) {
-  header { padding:17px 5%; }
-  nav { gap:15px; }
-  .grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+footer {
+  text-align:center;
+  padding:50px 8%;
+  border-top:1px solid var(--border);
+  color:var(--muted);
+  font-size:13px;
 }
 
-@media(max-width:680px) {
-  header { padding:14px 5%; }
-  .logo { font-size:22px; }
-  .menu-btn { display:inline-block; }
+footer .logo {
+  margin-bottom:15px;
+  color:white;
+}
+
+.social-links {
+  display:flex;
+  justify-content:center;
+  gap:15px;
+  margin:25px 0;
+}
+
+.social-links a {
+  width:44px;
+  height:44px;
+  display:grid;
+  place-items:center;
+  border:1px solid var(--border);
+  border-radius:50%;
+  transition:.3s;
+}
+
+.social-links a:hover {
+  color:#d58bff;
+  border-color:var(--purple);
+  transform:translateY(-5px);
+}
+
+/* FLOATING BUTTONS */
+
+#topBtn,
+#soundBtn {
+  position:fixed;
+  bottom:23px;
+  width:45px;
+  height:45px;
+  border:1px solid var(--border);
+  border-radius:50%;
+  background:linear-gradient(120deg,#9333ea,#2563eb);
+  color:white;
+  z-index:100;
+  box-shadow:0 5px 20px rgba(0,0,0,.25);
+}
+
+#topBtn {
+  left:23px;
+  display:none;
+}
+
+#soundBtn {
+  left:78px;
+}
+
+body.ar #topBtn {
+  left:auto;
+  right:23px;
+}
+
+body.ar #soundBtn {
+  left:auto;
+  right:78px;
+}
+
+/* TOAST */
+
+.toast {
+  position:fixed;
+  bottom:85px;
+  left:50%;
+  transform:translate(-50%,20px);
+  padding:13px 22px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:#171329;
+  color:white;
+  opacity:0;
+  pointer-events:none;
+  transition:.3s;
+  z-index:5000;
+  text-align:center;
+  width:max-content;
+  max-width:90%;
+}
+
+.toast.show {
+  opacity:1;
+  transform:translate(-50%,0);
+}
+
+/* IMAGE PREVIEW */
+
+#preview {
+  position:fixed;
+  inset:0;
+  z-index:4000;
+  background:rgba(0,0,0,.95);
+  display:none;
+  place-items:center;
+  padding:20px;
+}
+
+#preview img {
+  max-width:95%;
+  max-height:85vh;
+  object-fit:contain;
+  border-radius:15px;
+  box-shadow:0 0 40px rgba(168,85,247,.2);
+}
+
+#closePreview {
+  position:absolute;
+  top:20px;
+  right:30px;
+  font-size:38px;
+  cursor:pointer;
+  color:white;
+  background:none;
+  border:0;
+}
+
+body.ar #closePreview {
+  right:auto;
+  left:30px;
+}
+
+/* MOBILE */
+
+@media(max-width:900px) {
+  .grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
 
   nav {
-    position:absolute;
-    top:75px;
-    left:0;
-    right:0;
-    display:none;
-    flex-direction:column;
-    align-items:stretch;
-    gap:0;
-    padding:12px 6%;
-    background:var(--surface);
-    border-bottom:1px solid var(--border);
+    gap:12px;
   }
 
-  nav.open { display:flex; }
-
-  nav a {
-    padding:15px 5px;
-    border-bottom:1px solid var(--border);
-  }
-
-  .header-actions { gap:5px; }
-  .icon-btn { padding:9px;font-size:12px; }
-
-  section { padding:85px 6%; }
-  .hero { padding-top:145px; }
-  .hero h1 {
-    font-size:clamp(40px,12vw,58px);
-    letter-spacing:-1px;
-  }
-
-  .hero-description { font-size:14px; }
-  .hero-note { margin-top:55px;font-size:9px; }
-  .grid { grid-template-columns:minmax(0,1fr); }
-  .card { padding:25px; }
-  .portfolio-card { padding:0; }
-  .portfolio-image img { max-height:none; }
-  .about-box,.contact-box { padding:27px 19px; }
-
-  #soundBtn {
-    top:85px;
-    right:15px;
-    width:43px;
-    height:43px;
-  }
-
-  body.ar #soundBtn {
-    right:auto;
-    left:15px;
+  header {
+    padding-left:5%;
+    padding-right:5%;
   }
 }
 
+@media(max-width:650px) {
+  header {
+    padding:15px 5%;
+  }
+
+  .logo {
+    font-size:22px;
+  }
+
+  #menuBtn {
+    display:block;
+  }
+
+  nav {
+    display:none;
+    position:absolute;
+    top:70px;
+    left:0;
+    width:100%;
+    padding:25px;
+    background:rgba(12,12,28,.97);
+    backdrop-filter:blur(20px);
+    flex-direction:column;
+    border-bottom:1px solid var(--border);
+  }
+
+  nav.open {
+    display:flex;
+  }
+
+  nav a {
+    padding:7px;
+  }
+
+  .actions {
+    gap:5px;
+  }
+
+  .small-btn {
+    padding:8px;
+    font-size:11px;
+  }
+
+  section {
+    padding:85px 6%;
+  }
+
+  .hero {
+    padding-top:145px;
+  }
+
+  .hero h1 {
+    font-size:clamp(38px,10vw,48px);
+    letter-spacing:-2px;
+  }
+
+  .hero p {
+    font-size:14px;
+  }
+
+  .grid {
+    grid-template-columns:1fr;
+  }
+
+  .about-box,
+  .contact-box {
+    padding:27px 18px;
+  }
+
+  .hero-bottom {
+    letter-spacing:3px;
+  }
+
+  .loader-orbit {
+    width:160px;
+    height:160px;
+  }
+
+  .portfolio-image {
+    aspect-ratio:16/10;
+  }
+}
+
+/* REDUCED MOTION */
+
 @media(prefers-reduced-motion:reduce) {
-  *,*::before,*::after {
-    scroll-behavior:auto !important;
-    animation-duration:.01ms !important;
-    transition-duration:.01ms !important;
+  *,
+  *::before,
+  *::after {
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+    scroll-behavior:auto!important;
+  }
+
+  .reveal {
+    opacity:1;
+    transform:none;
   }
 }
 </style>
@@ -810,15 +1009,28 @@ footer .logo {
 
 <body>
 
+<!-- CINEMATIC INTRO -->
+
 <div id="loader">
-  <div class="loader-logo">NO<span>VA</span></div>
+  <div class="loader-content">
+    <div class="loader-orbit"></div>
+    <div class="loader-logo">NO<span>VA</span></div>
+    <p>YOUR VISION · OUR DESIGN</p>
+    <div class="loader-track">
+      <div class="loader-progress"></div>
+    </div>
+    <span class="loading-text">INITIALIZING EXPERIENCE...</span>
+  </div>
 </div>
 
-<div class="background-lights">
-  <div class="light-orb orb-one"></div>
-  <div class="light-orb orb-two"></div>
-  <div class="light-orb orb-three"></div>
-</div>
+<!-- BACKGROUND -->
+
+<div class="background"></div>
+<div class="glow one"></div>
+<div class="glow two"></div>
+<div id="particles"></div>
+
+<!-- HEADER -->
 
 <header>
   <a href="#home" class="logo">NO<span>VA</span></a>
@@ -826,161 +1038,119 @@ footer .logo {
   <nav id="nav">
     <a href="#home" data-en="Home" data-ar="الرئيسية">Home</a>
     <a href="#services" data-en="Services" data-ar="الخدمات">Services</a>
-    <a href="#pricing" data-en="Pricing" data-ar="الأسعار">Pricing</a>
     <a href="#portfolio" data-en="Portfolio" data-ar="أعمالنا">Portfolio</a>
     <a href="#about" data-en="About" data-ar="من نحن">About</a>
-    <a href="#faq" data-en="FAQ" data-ar="الأسئلة">FAQ</a>
     <a href="#contact" data-en="Contact" data-ar="تواصل معنا">Contact</a>
   </nav>
 
-  <div class="header-actions">
-    <button class="icon-btn" id="langBtn">عربي</button>
-    <button class="icon-btn" id="themeBtn">☼</button>
-    <button class="icon-btn menu-btn" id="menuBtn">☰</button>
+  <div class="actions">
+    <button class="small-btn" id="langBtn" type="button">عربي</button>
+    <button class="small-btn" id="menuBtn" type="button" aria-label="Open menu">
+      <i class="fa-solid fa-bars"></i>
+    </button>
   </div>
 </header>
 
-<!-- SOUND -->
-<button id="soundBtn" aria-label="Toggle sound">🔇</button>
-
 <main>
 
+<!-- HERO -->
+
 <section class="hero" id="home">
-  <div class="eyebrow" data-en="CREATIVE DIGITAL STUDIO" data-ar="استوديو التصميم الرقمي">
-    CREATIVE DIGITAL STUDIO
+
+  <div class="tag">
+    <i class="fa-solid fa-circle"></i>
+    <span data-en="CREATIVE DIGITAL STUDIO" data-ar="استوديو التصميم الرقمي">CREATIVE DIGITAL STUDIO</span>
   </div>
 
-  <h1 id="heroTitle">
-    WE BUILD YOUR <span class="gradient">DIGITAL DREAM.</span>
+  <h1>
+    <span data-en="WE BUILD YOUR" data-ar="نصنع لك">WE BUILD YOUR</span>
+    <br>
+    <span class="gradient" data-en="DIGITAL DREAM." data-ar="حلمك الرقمي.">DIGITAL DREAM.</span>
   </h1>
 
-  <p class="hero-description"
-     data-en="Modern websites. Creative experiences. Powerful digital identity. Take your business to the next level with NOVA WebDesign."
+  <p data-en="Modern websites. Creative experiences. Powerful digital identity. Take your business to the next level with NOVA WebDesign."
      data-ar="مواقع عصرية وتجارب إبداعية وهوية رقمية مميزة. خذ مشروعك إلى مستوى جديد مع NOVA WebDesign.">
     Modern websites. Creative experiences. Powerful digital identity.
     Take your business to the next level with NOVA WebDesign.
   </p>
 
-  <div class="hero-buttons">
-    <a href="#portfolio" class="btn btn-primary" data-en="Explore Projects →" data-ar="استكشف أعمالنا ←">Explore Projects →</a>
-    <a href="#contact" class="btn btn-outline" data-en="Start a Project" data-ar="ابدأ مشروعك">Start a Project</a>
+  <div class="buttons">
+    <a href="#portfolio" class="btn primary">
+      <span data-en="Explore Projects" data-ar="استكشف أعمالنا">Explore Projects</span>
+      <i class="fa-solid fa-arrow-right"></i>
+    </a>
   </div>
 
-
-
-  <div class="hero-note">YOUR VISION · OUR DESIGN</div>
+  <div class="hero-bottom">
+    YOUR VISION · OUR DESIGN
+  </div>
 </section>
 
+<!-- SERVICES -->
+
 <section id="services">
-  <div class="section-heading reveal">
-    <div class="eyebrow">WHAT WE DO</div>
+  <div class="section-title reveal">
+    <div class="tag" data-en="WHAT WE DO" data-ar="ماذا نقدم">WHAT WE DO</div>
     <h2 data-en="Our Services" data-ar="خدماتنا">Our Services</h2>
     <p data-en="Everything your business needs online."
        data-ar="كل ما يحتاجه مشروعك على الإنترنت.">
-      Everything your business needs online.
+       Everything your business needs online.
     </p>
   </div>
 
   <div class="grid">
+
     <div class="card reveal">
-      <div class="card-icon">🌐</div>
+      <div class="card-icon"><i class="fa-solid fa-globe"></i></div>
       <h3 data-en="Website Design" data-ar="تصميم المواقع">Website Design</h3>
       <p data-en="Modern and professional websites designed for your brand."
-         data-ar="مواقع عصرية واحترافية مصممة لتناسب علامتك التجارية.">
-        Modern and professional websites designed for your brand.
+         data-ar="مواقع احترافية مصممة لتناسب علامتك التجارية.">
+         Modern and professional websites designed for your brand.
       </p>
     </div>
 
     <div class="card reveal">
-      <div class="card-icon">📱</div>
+      <div class="card-icon"><i class="fa-solid fa-mobile-screen"></i></div>
       <h3 data-en="Responsive Design" data-ar="تصميم متجاوب">Responsive Design</h3>
-      <p data-en="Your website looks great on phones, tablets and computers."
-         data-ar="موقعك يظهر بشكل ممتاز على الهاتف والتابلت والكمبيوتر.">
-        Your website looks great on phones, tablets and computers.
+      <p data-en="Beautiful layouts for phones, tablets and computers."
+         data-ar="تصاميم جميلة للهواتف والتابلت والكمبيوتر.">
+         Beautiful layouts for phones, tablets and computers.
       </p>
     </div>
 
     <div class="card reveal">
-      <div class="card-icon">⚡</div>
+      <div class="card-icon"><i class="fa-solid fa-bolt"></i></div>
       <h3 data-en="Modern Experience" data-ar="تجربة عصرية">Modern Experience</h3>
-      <p data-en="Beautiful layouts, smooth effects and easy navigation."
-         data-ar="تصاميم جميلة وتأثيرات سلسة وتصفح سهل.">
-        Beautiful layouts, smooth effects and easy navigation.
+      <p data-en="Smooth animations, elegant layouts and easy navigation."
+         data-ar="حركات سلسة وتصاميم أنيقة وتصفح سهل.">
+         Smooth animations, elegant layouts and easy navigation.
       </p>
     </div>
+
   </div>
 </section>
 
-<section id="pricing">
-  <div class="section-heading reveal">
-    <div class="eyebrow">SIMPLE PRICING</div>
-    <h2 data-en="Choose Your Plan" data-ar="اختر باقتك">Choose Your Plan</h2>
-    <p data-en="Affordable packages for your next idea."
-       data-ar="باقات بأسعار مناسبة لمشروعك القادم.">
-      Affordable packages for your next idea.
-    </p>
-  </div>
-
-  <div class="grid">
-    <div class="card reveal">
-      <h3>Basic</h3>
-      <p data-en="For a simple online presence." data-ar="لوجود بسيط على الإنترنت.">For a simple online presence.</p>
-      <div class="price">$5 <small>/ project</small></div>
-      <ul>
-        <li data-en="One-page website" data-ar="موقع من صفحة واحدة">One-page website</li>
-        <li data-en="Modern simple design" data-ar="تصميم عصري وبسيط">Modern simple design</li>
-        <li data-en="Mobile-friendly layout" data-ar="متوافق مع الهاتف">Mobile-friendly layout</li>
-      </ul>
-      <a href="#contact" class="btn btn-outline" data-en="Choose Basic" data-ar="اختر Basic">Choose Basic</a>
-    </div>
-
-    <div class="card featured reveal">
-      <div class="popular-label" data-en="POPULAR" data-ar="الأكثر طلباً">POPULAR</div>
-      <h3>Starter</h3>
-      <p data-en="For growing businesses." data-ar="للمشاريع التي تريد التوسع.">For growing businesses.</p>
-      <div class="price">$10 <small>/ project</small></div>
-      <ul>
-        <li data-en="Up to 3 pages" data-ar="حتى 3 صفحات">Up to 3 pages</li>
-        <li data-en="Custom design" data-ar="تصميم مخصص">Custom design</li>
-        <li data-en="Contact section" data-ar="قسم للتواصل">Contact section</li>
-      </ul>
-      <a href="#contact" class="btn btn-primary" data-en="Choose Starter" data-ar="اختر Starter">Choose Starter</a>
-    </div>
-
-    <div class="card reveal">
-      <h3>Professional</h3>
-      <p data-en="For a complete web presence." data-ar="لحضور رقمي متكامل.">For a complete web presence.</p>
-      <div class="price">$15 <small>/ project</small></div>
-      <ul>
-        <li data-en="Up to 5 pages" data-ar="حتى 5 صفحات">Up to 5 pages</li>
-        <li data-en="Custom responsive design" data-ar="تصميم مخصص ومتجاوب">Custom responsive design</li>
-        <li data-en="Contact form" data-ar="نموذج تواصل">Contact form</li>
-      </ul>
-      <a href="#contact" class="btn btn-outline" data-en="Choose Pro" data-ar="اختر Pro">Choose Pro</a>
-    </div>
-  </div>
-
-  <p style="text-align:center;color:var(--muted);font-size:12px;margin-top:25px"
-     data-en="Final package details are confirmed before starting."
-     data-ar="يتم تأكيد تفاصيل الباقة قبل البدء.">
-    Final package details are confirmed before starting.
-  </p>
-</section>
+<!-- PORTFOLIO -->
 
 <section id="portfolio">
-  <div class="section-heading reveal">
-    <div class="eyebrow">OUR WORK</div>
+  <div class="section-title reveal">
+    <div class="tag" data-en="OUR WORK" data-ar="أعمالنا">OUR WORK</div>
     <h2 data-en="Creative Projects" data-ar="مشاريع إبداعية">Creative Projects</h2>
-    <p data-en="Explore our website design concepts."
-       data-ar="اكتشف نماذج من تصاميم المواقع.">
-      Explore our website design concepts.
+    <p data-en="Explore some of our design concepts."
+       data-ar="اكتشف بعض أفكارنا التصميمية.">
+       Explore some of our design concepts.
     </p>
   </div>
 
   <div class="grid">
+
     <div class="card portfolio-card reveal">
       <div class="portfolio-image">
-        <img src="https://i.imgur.com/Mlir8Oy.jpeg" alt="NOVA Concept 1" loading="lazy">
+        <img
+          src="https://i.imgur.com/Mlir8Oy.jpeg"
+          alt="NOVA website project one"
+          loading="lazy"
+        >
       </div>
       <div class="portfolio-info">
         <h3>Concept 01</h3>
@@ -990,7 +1160,11 @@ footer .logo {
 
     <div class="card portfolio-card reveal">
       <div class="portfolio-image">
-        <img src="https://i.imgur.com/4RYNLD7.jpeg" alt="NOVA Concept 2" loading="lazy">
+        <img
+          src="https://i.imgur.com/4RYNLD7.jpeg"
+          alt="NOVA website project two"
+          loading="lazy"
+        >
       </div>
       <div class="portfolio-info">
         <h3>Concept 02</h3>
@@ -1000,446 +1174,485 @@ footer .logo {
 
     <div class="card portfolio-card reveal">
       <div class="portfolio-image">
-        <img src="https://i.imgur.com/2ldVuvA.jpeg" alt="NOVA Concept 3" loading="lazy">
+        <img
+          src="https://i.imgur.com/2ldVuvA.jpeg"
+          alt="NOVA website project three"
+          loading="lazy"
+        >
       </div>
       <div class="portfolio-info">
         <h3>Concept 03</h3>
-        <p data-en="Premium Website Layout" data-ar="تصميم مواقع احترافي">Premium Website Layout</p>
+        <p data-en="Premium Website Layout" data-ar="تصميم موقع مميز">Premium Website Layout</p>
       </div>
     </div>
+
   </div>
 </section>
 
+<!-- ABOUT -->
+
 <section id="about">
-  <div class="section-heading reveal">
-    <div class="eyebrow">WHO WE ARE</div>
+  <div class="section-title reveal">
+    <div class="tag" data-en="WHO WE ARE" data-ar="من نحن">WHO WE ARE</div>
     <h2 data-en="About NOVA" data-ar="عن NOVA">About NOVA</h2>
   </div>
 
   <div class="about-box reveal">
     <div class="logo">NO<span>VA</span> WebDesign</div>
+
     <p data-en="NOVA WebDesign focuses on creating modern digital experiences for businesses and personal brands. Our goal is to turn ideas into clean, creative and responsive websites."
-       data-ar="تركز NOVA WebDesign على إنشاء تجارب رقمية عصرية للمشاريع والعلامات الشخصية. هدفنا تحويل الأفكار إلى مواقع جميلة وإبداعية ومتوافقة مع مختلف الأجهزة.">
-      NOVA WebDesign focuses on creating modern digital experiences for businesses and personal brands. Our goal is to turn ideas into clean, creative and responsive websites.
+       data-ar="تركز NOVA WebDesign على إنشاء تجارب رقمية عصرية للمشاريع والعلامات الشخصية. هدفنا تحويل الأفكار إلى مواقع إبداعية ومتجاوبة.">
+       NOVA WebDesign focuses on creating modern digital experiences for businesses and personal brands. Our goal is to turn ideas into clean, creative and responsive websites.
     </p>
+
+    <br>
     <h3 class="gradient">YOUR VISION, OUR DESIGN.</h3>
   </div>
 </section>
 
+<!-- FAQ -->
+
 <section id="faq">
-  <div class="section-heading reveal">
-    <div class="eyebrow">FAQ</div>
+  <div class="section-title reveal">
+    <div class="tag">FAQ</div>
     <h2 data-en="Frequently Asked Questions" data-ar="الأسئلة الشائعة">Frequently Asked Questions</h2>
   </div>
 
-  <div class="faq-list">
-    <div class="faq-item reveal">
-      <button class="faq-question">
-        <span data-en="How can I order a website?" data-ar="كيف يمكنني طلب موقع؟">How can I order a website?</span>
-        <span class="faq-symbol">+</span>
-      </button>
-      <div class="faq-answer"
-           data-en="Fill out the contact form below with your project details."
-           data-ar="املأ نموذج التواصل الموجود بالأسفل بتفاصيل مشروعك.">
-        Fill out the contact form below with your project details.
-      </div>
+  <div class="faq-item reveal">
+    <button class="faq-question" type="button" aria-expanded="false">
+      <span data-en="How can I order a website?" data-ar="كيف أطلب موقعاً؟">How can I order a website?</span>
+      <i class="fa-solid fa-plus"></i>
+    </button>
+    <div class="faq-answer"
+         data-en="Contact us through Instagram and tell us about your project."
+         data-ar="تواصل معنا عبر إنستغرام وأخبرنا عن مشروعك.">
+      Contact us through Instagram and tell us about your project.
     </div>
+  </div>
 
-    <div class="faq-item reveal">
-      <button class="faq-question">
-        <span data-en="Will my website work on phones?" data-ar="هل يعمل الموقع على الهاتف؟">Will my website work on phones?</span>
-        <span class="faq-symbol">+</span>
-      </button>
-      <div class="faq-answer"
-           data-en="The responsive layout is designed for phones, tablets and computers."
-           data-ar="التصميم المتجاوب يناسب الهواتف والتابلت والكمبيوتر.">
-        The responsive layout is designed for phones, tablets and computers.
-      </div>
+  <div class="faq-item reveal">
+    <button class="faq-question" type="button" aria-expanded="false">
+      <span data-en="Will my website work on phones?" data-ar="هل يعمل الموقع على الهاتف؟">Will my website work on phones?</span>
+      <i class="fa-solid fa-plus"></i>
+    </button>
+    <div class="faq-answer"
+         data-en="Yes. We design responsive layouts for phones, tablets and computers."
+         data-ar="نعم، نصمم مواقع متجاوبة مع الهواتف والتابلت والكمبيوتر.">
+      Yes. We design responsive layouts for phones, tablets and computers.
     </div>
+  </div>
 
-    <div class="faq-item reveal">
-      <button class="faq-question">
-        <span data-en="How do I pay?" data-ar="كيف يمكنني الدفع؟">How do I pay?</span>
-        <span class="faq-symbol">+</span>
-      </button>
-      <div class="faq-answer"
-           data-en="Payment details can be discussed when confirming the order."
-           data-ar="يمكن الاتفاق على طريقة الدفع عند تأكيد الطلب.">
-        Payment details can be discussed when confirming the order.
-      </div>
+  <div class="faq-item reveal">
+    <button class="faq-question" type="button" aria-expanded="false">
+      <span data-en="How can we discuss pricing?" data-ar="كيف نتفق على السعر؟">How can we discuss pricing?</span>
+      <i class="fa-solid fa-plus"></i>
+    </button>
+    <div class="faq-answer"
+         data-en="Send us a message on Instagram to discuss your requirements and pricing."
+         data-ar="أرسل لنا رسالة على إنستغرام لمناقشة متطلباتك والأسعار.">
+      Send us a message on Instagram to discuss your requirements and pricing.
     </div>
   </div>
 </section>
 
+<!-- CONTACT -->
+
 <section id="contact">
-  <div class="section-heading reveal">
-    <div class="eyebrow">LET'S WORK TOGETHER</div>
+  <div class="section-title reveal">
+    <div class="tag" data-en="LET'S WORK TOGETHER" data-ar="لنعمل معاً">LET'S WORK TOGETHER</div>
     <h2 data-en="Start Your Project" data-ar="ابدأ مشروعك">Start Your Project</h2>
-    <p data-en="Tell us about your idea." data-ar="أخبرنا عن فكرتك.">
-      Tell us about your idea.
-    </p>
+    <p data-en="Tell us about your idea."
+       data-ar="أخبرنا عن فكرتك.">Tell us about your idea.</p>
   </div>
 
   <form class="contact-box reveal" id="contactForm">
-    <div class="field">
-      <label data-en="Your Name" data-ar="اسمك">Your Name</label>
-      <input id="clientName" type="text" placeholder="Your Name" required>
-    </div>
+    <input
+      id="name"
+      type="text"
+      placeholder="Your Name"
+      autocomplete="name"
+      required
+    >
 
-    <div class="field">
-      <label data-en="Choose a Package" data-ar="اختر الباقة">Choose a Package</label>
-      <select id="clientPlan" required>
-        <option value="" data-en="Choose a package" data-ar="اختر الباقة">Choose a package</option>
-        <option value="Basic - $5">Basic - $5</option>
-        <option value="Starter - $10">Starter - $10</option>
-        <option value="Professional - $15">Professional - $15</option>
-      </select>
-    </div>
+    <input
+      id="email"
+      type="email"
+      placeholder="Your Email"
+      autocomplete="email"
+      required
+    >
 
-    <div class="field">
-      <label data-en="Project Details" data-ar="تفاصيل المشروع">Project Details</label>
-      <textarea id="clientMessage" placeholder="Tell us about your project..." required></textarea>
-    </div>
+    <textarea
+      id="message"
+      placeholder="Tell us about your project..."
+      required
+    ></textarea>
 
-    <button type="submit" class="btn btn-primary"
-            data-en="Prepare My Request →"
-            data-ar="جهّز طلبي ←">
-      Prepare My Request →
+    <button type="submit" class="btn primary">
+      <span data-en="Send Project Request" data-ar="إرسال طلب المشروع">Send Project Request</span>
+      <i class="fa-solid fa-paper-plane"></i>
     </button>
-
-    <a class="instagram-btn"
-       href="https://www.instagram.com/nova.web._.design/"
-       target="_blank" rel="noopener noreferrer"
-       style="width:100%">
-      📸 Contact us on Instagram
-    </a>
   </form>
 </section>
 
 </main>
 
+<!-- FOOTER -->
+
 <footer>
   <div class="logo">NO<span>VA</span> WebDesign</div>
-  <p>YOUR VISION, OUR DESIGN.</p>
+  <p>YOUR VISION · OUR DESIGN</p>
 
-  <div class="footer-social">
-    <a href="https://www.instagram.com/nova.web._.design/"
-       target="_blank" rel="noopener noreferrer">
-      📸 Instagram @nova.web._.design
+  <div class="social-links">
+    <a
+      href="https://www.instagram.com/nova.web._.design/"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Instagram"
+    >
+      <i class="fa-brands fa-instagram"></i>
     </a>
   </div>
 
   <p>© 2026 NOVA WebDesign. All rights reserved.</p>
 </footer>
 
-<button class="floating-btn" id="topBtn" aria-label="Back to top">↑</button>
+<!-- FLOATING BUTTONS -->
 
-<div id="assistant">
-  <div id="chatBox">
-    <h3>NOVA Assistant ✦</h3>
-    <p id="chatIntro">Hello! Ask me about our services or prices.</p>
-    <input id="chatInput" placeholder="Type your question...">
-    <button class="btn btn-primary" id="askBtn">Ask</button>
-    <p id="chatAnswer"></p>
-  </div>
-  <button id="assistantBtn" aria-label="Open assistant">✦</button>
+<button id="topBtn" type="button" aria-label="Back to top">↑</button>
+
+<button id="soundBtn" type="button" aria-label="Toggle ambient sound">
+  <i class="fa-solid fa-volume-xmark"></i>
+</button>
+
+<!-- IMAGE PREVIEW -->
+
+<div id="preview" role="dialog" aria-modal="true" aria-label="Project image preview">
+  <button id="closePreview" type="button" aria-label="Close preview">&times;</button>
+  <img id="previewImg" alt="Project preview">
 </div>
 
-<div id="imageModal">
-  <button id="closeModal" aria-label="Close">×</button>
-  <img id="modalImage" src="" alt="Portfolio preview">
-</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 const $ = selector => document.querySelector(selector);
 const $$ = selector => document.querySelectorAll(selector);
 
-const INSTAGRAM_URL =
-  "https://www.instagram.com/nova.web._.design/";
+const instagramURL = "https://www.instagram.com/nova.web._.design/";
 
-// LOADER
+/* LOADER */
+
 window.addEventListener("load", () => {
   setTimeout(() => {
-    $("#loader").style.opacity = "0";
-    setTimeout(() => {
-      $("#loader").style.display = "none";
-    }, 700);
-  }, 500);
+    const loader = $("#loader");
+
+    if (!loader) return;
+
+    loader.style.opacity = "0";
+    loader.style.visibility = "hidden";
+
+    setTimeout(() => loader.remove(), 850);
+  }, 2200);
 });
 
-// LANGUAGE
-let language = "en";
+/* PARTICLES */
 
-function setLanguage(lang) {
-  language = lang;
-  document.documentElement.lang = lang;
-  document.body.classList.toggle("ar", lang === "ar");
+const particleArea = $("#particles");
 
-  $$("[data-en]").forEach(element => {
-    const value = element.dataset[lang];
-    if (value !== undefined) {
-      element.textContent = value;
-    }
-  });
+for (let i = 0; i < 30; i++) {
+  const particle = document.createElement("span");
 
-  $("#langBtn").textContent = lang === "en" ? "عربي" : "English";
+  particle.className = "particle";
+  particle.style.left = Math.random() * 100 + "%";
+  particle.style.animationDuration = (9 + Math.random() * 13) + "s";
+  particle.style.animationDelay = (-Math.random() * 20) + "s";
 
-  $("#heroTitle").innerHTML = lang === "en"
-    ? 'WE BUILD YOUR <span class="gradient">DIGITAL DREAM.</span>'
-    : 'نصنع <span class="gradient">حلمك الرقمي.</span>';
+  const size = 2 + Math.random() * 3;
+  particle.style.width = size + "px";
+  particle.style.height = size + "px";
 
-  $("#clientName").placeholder =
-    lang === "en" ? "Your Name" : "اسمك";
-
-  $("#clientMessage").placeholder =
-    lang === "en" ? "Tell us about your project..." : "أخبرنا عن مشروعك...";
-
-  $("#chatInput").placeholder =
-    lang === "en" ? "Type your question..." : "اكتب سؤالك...";
-
-  $("#chatIntro").textContent =
-    lang === "en"
-      ? "Hello! Ask me about our services or prices."
-      : "مرحباً! اسألني عن خدماتنا أو أسعارنا.";
-
-  $("#askBtn").textContent = lang === "en" ? "Ask" : "اسأل";
+  particleArea.appendChild(particle);
 }
 
-$("#langBtn").addEventListener("click", () => {
-  setLanguage(language === "en" ? "ar" : "en");
-});
+/* MOBILE MENU */
 
-// THEME
-$("#themeBtn").addEventListener("click", () => {
-  document.body.classList.toggle("light");
-  $("#themeBtn").textContent =
-    document.body.classList.contains("light") ? "☾" : "☼";
-});
-
-// MOBILE MENU
 $("#menuBtn").addEventListener("click", () => {
-  $("#nav").classList.toggle("open");
+  const isOpen = $("#nav").classList.toggle("open");
+
+  $("#menuBtn").setAttribute("aria-expanded", String(isOpen));
+
+  $("#menuBtn").innerHTML = isOpen
+    ? '<i class="fa-solid fa-xmark"></i>'
+    : '<i class="fa-solid fa-bars"></i>';
 });
 
 $$("nav a").forEach(link => {
   link.addEventListener("click", () => {
     $("#nav").classList.remove("open");
+    $("#menuBtn").setAttribute("aria-expanded", "false");
+    $("#menuBtn").innerHTML = '<i class="fa-solid fa-bars"></i>';
   });
 });
 
-// SCROLL REVEAL
-const revealObserver = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("show");
-      revealObserver.unobserve(entry.target);
-    }
-  });
-}, { threshold:0.12 });
+/* SCROLL REVEAL */
 
-$$(".reveal").forEach(element => {
-  revealObserver.observe(element);
-});
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("show");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.12});
 
-// BACK TO TOP
+  $$(".reveal").forEach(element => observer.observe(element));
+} else {
+  $$(".reveal").forEach(element => element.classList.add("show"));
+}
+
+/* BACK TO TOP */
+
 window.addEventListener("scroll", () => {
-  $("#topBtn").style.display =
-    window.scrollY > 500 ? "block" : "none";
-});
+  $("#topBtn").style.display = window.scrollY > 450 ? "block" : "none";
+}, {passive:true});
 
 $("#topBtn").addEventListener("click", () => {
-  window.scrollTo({ top:0, behavior:"smooth" });
+  window.scrollTo({top:0,behavior:"smooth"});
 });
 
-// IMAGE PREVIEW
-$$(".portfolio-card img").forEach(img => {
-  img.addEventListener("click", () => {
-    $("#modalImage").src = img.src;
-    $("#imageModal").style.display = "flex";
+/* LANGUAGE */
+
+let language = "en";
+
+function translatePage() {
+  document.documentElement.lang = language;
+  document.body.classList.toggle("ar", language === "ar");
+
+  $$("[data-en][data-ar]").forEach(element => {
+    element.textContent = element.dataset[language];
   });
-});
 
-function closeModal() {
-  $("#imageModal").style.display = "none";
-  $("#modalImage").src = "";
+  $("#langBtn").textContent = language === "en" ? "عربي" : "English";
+
+  $("#name").placeholder = language === "en" ? "Your Name" : "اسمك";
+  $("#email").placeholder = language === "en" ? "Your Email" : "بريدك الإلكتروني";
+
+  $("#message").placeholder = language === "en"
+    ? "Tell us about your project..."
+    : "أخبرنا عن مشروعك...";
 }
 
-$("#closeModal").addEventListener("click", closeModal);
-
-$("#imageModal").addEventListener("click", event => {
-  if (event.target === $("#imageModal")) {
-    closeModal();
-  }
+$("#langBtn").addEventListener("click", () => {
+  language = language === "en" ? "ar" : "en";
+  translatePage();
 });
 
-// FAQ
+/* FAQ */
+
 $$(".faq-question").forEach(button => {
   button.addEventListener("click", () => {
-    const item = button.closest(".faq-item");
-    item.classList.toggle("active");
+    const item = button.parentElement;
+    const isActive = item.classList.toggle("active");
 
-    button.querySelector(".faq-symbol").textContent =
-      item.classList.contains("active") ? "−" : "+";
+    button.setAttribute("aria-expanded", String(isActive));
+
+    const icon = button.querySelector("i");
+
+    icon.classList.toggle("fa-plus", !isActive);
+    icon.classList.toggle("fa-minus", isActive);
   });
 });
 
-// SOUND SYSTEM
-let soundEnabled = false;
-let audioContext = null;
+/* IMAGE PREVIEW */
 
-function playSound(frequency = 550) {
-  if (!soundEnabled) return;
-
-  const AudioContextClass =
-    window.AudioContext || window.webkitAudioContext;
-
-  if (!AudioContextClass) return;
-
-  if (!audioContext) {
-    audioContext = new AudioContextClass();
-  }
-
-  if (audioContext.state === "suspended") {
-    audioContext.resume();
-  }
-
-  const oscillator = audioContext.createOscillator();
-  const gain = audioContext.createGain();
-
-  oscillator.type = "sine";
-  oscillator.frequency.setValueAtTime(
-    frequency,
-    audioContext.currentTime
-  );
-
-  gain.gain.setValueAtTime(0.0001, audioContext.currentTime);
-  gain.gain.exponentialRampToValueAtTime(
-    0.045,
-    audioContext.currentTime + 0.025
-  );
-  gain.gain.exponentialRampToValueAtTime(
-    0.0001,
-    audioContext.currentTime + 0.16
-  );
-
-  oscillator.connect(gain);
-  gain.connect(audioContext.destination);
-
-  oscillator.start();
-  oscillator.stop(audioContext.currentTime + 0.18);
+function closePreview() {
+  $("#preview").style.display = "none";
+  $("#previewImg").src = "";
 }
 
-$("#soundBtn").addEventListener("click", async () => {
-  soundEnabled = !soundEnabled;
+$$(".portfolio-card img").forEach(img => {
+  img.addEventListener("click", () => {
+    if (!img.complete || !img.naturalWidth) return;
 
-  if (soundEnabled) {
-    const AudioContextClass =
-      window.AudioContext || window.webkitAudioContext;
+    $("#previewImg").src = img.src;
+    $("#preview").style.display = "grid";
+  });
 
-    if (AudioContextClass && !audioContext) {
-      audioContext = new AudioContextClass();
-    }
-
-    if (audioContext && audioContext.state === "suspended") {
-      await audioContext.resume();
-    }
-
-    $("#soundBtn").textContent = "🔊";
-    playSound(750);
-  } else {
-    $("#soundBtn").textContent = "🔇";
-  }
+  img.addEventListener("error", () => {
+    img.style.display = "none";
+  });
 });
 
-document.addEventListener("click", event => {
-  if (
-    soundEnabled &&
-    event.target.closest("button, a") &&
-    !event.target.closest("#soundBtn")
-  ) {
-    playSound(520);
-  }
+$("#closePreview").addEventListener("click", closePreview);
+
+$("#preview").addEventListener("click", event => {
+  if (event.target === $("#preview")) closePreview();
 });
 
-// ASSISTANT
-$("#assistantBtn").addEventListener("click", () => {
-  const box = $("#chatBox");
-  box.style.display =
-    box.style.display === "block" ? "none" : "block";
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closePreview();
 });
 
-function answerQuestion() {
-  const question = $("#chatInput").value.toLowerCase().trim();
-  let answer = "";
+/* TOAST */
 
-  if (!question) {
-    answer = language === "en"
-      ? "Please type a question first."
-      : "اكتب سؤالك أولاً.";
-  } else if (language === "en") {
-    if (/price|cost|package|how much/.test(question)) {
-      answer = "Our packages are Basic $5, Starter $10 and Professional $15.";
-    } else if (/website|service|design/.test(question)) {
-      answer = "We create modern and responsive websites for businesses and personal projects.";
-    } else if (/payment|whish/.test(question)) {
-      answer = "Payment details can be discussed when confirming the project.";
-    } else {
-      answer = "Thanks for your question! Contact us through Instagram for more details.";
-    }
-  } else {
-    if (/سعر|أسعار|باق|كم/.test(question)) {
-      answer = "لدينا Basic بسعر 5$ وStarter بسعر 10$ وProfessional بسعر 15$.";
-    } else if (/موقع|خدمات|تصميم/.test(question)) {
-      answer = "نصمم مواقع عصرية ومتجاوبة للمشاريع والأعمال.";
-    } else if (/دفع|ويش/.test(question)) {
-      answer = "يمكن الاتفاق على طريقة الدفع عند تأكيد المشروع.";
-    } else {
-      answer = "شكراً لسؤالك! تواصل معنا عبر إنستغرام للمزيد من التفاصيل.";
-    }
-  }
+let toastTimer;
 
-  $("#chatAnswer").textContent = answer;
+function notify(message) {
+  const toast = $("#toast");
+
+  toast.textContent = message;
+  toast.classList.add("show");
+
+  clearTimeout(toastTimer);
+
+  toastTimer = setTimeout(() => {
+    toast.classList.remove("show");
+  }, 3500);
 }
 
-$("#askBtn").addEventListener("click", answerQuestion);
+/* CLIPBOARD FALLBACK */
 
-$("#chatInput").addEventListener("keydown", event => {
-  if (event.key === "Enter") answerQuestion();
-});
+async function copyRequest(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    await navigator.clipboard.writeText(text);
+    return true;
+  }
 
-// CONTACT FORM
+  const temporary = document.createElement("textarea");
+
+  temporary.value = text;
+  temporary.style.position = "fixed";
+  temporary.style.opacity = "0";
+  temporary.style.pointerEvents = "none";
+
+  document.body.appendChild(temporary);
+  temporary.select();
+
+  let copied = false;
+
+  try {
+    copied = document.execCommand("copy");
+  } catch (error) {
+    copied = false;
+  }
+
+  temporary.remove();
+
+  if (!copied) throw new Error("Copy failed");
+
+  return true;
+}
+
+/* CONTACT FORM */
+
 $("#contactForm").addEventListener("submit", async event => {
   event.preventDefault();
 
-  const name = $("#clientName").value.trim();
-  const plan = $("#clientPlan").value;
-  const message = $("#clientMessage").value.trim();
+  const name = $("#name").value.trim();
+  const email = $("#email").value.trim();
+  const message = $("#message").value.trim();
+
+  if (!name || !email || !message) {
+    notify(language === "en"
+      ? "Please complete all fields."
+      : "يرجى تعبئة جميع الحقول.");
+    return;
+  }
 
   const request =
-`NOVA WebDesign - Project Request
+`NOVA WebDesign Project Request
 
 Name: ${name}
-Package: ${plan}
+Email: ${email}
 
-Project Details:
-${message}
+Project details:
+${message}`;
 
-Instagram: ${INSTAGRAM_URL}`;
+  /* Open the profile directly from the user's click.
+     This avoids most popup-blocker issues after async clipboard work. */
+
+  const instagramTab = window.open("about:blank", "_blank");
 
   try {
-    await navigator.clipboard.writeText(request);
+    await copyRequest(request);
 
-    alert(language === "en"
-      ? "Your request was copied! Open our Instagram account and send us your request."
-      : "تم نسخ طلبك! افتح حسابنا على إنستغرام وأرسل لنا طلبك.");
+    if (instagramTab) {
+      instagramTab.location.href = instagramURL;
+    }
 
-    window.open(INSTAGRAM_URL, "_blank", "noopener,noreferrer");
+    notify(language === "en"
+      ? "Request copied! Paste it into your Instagram message."
+      : "تم نسخ الطلب! الصقه برسالتك على إنستغرام.");
 
   } catch (error) {
-    window.prompt(
-      language === "en" ? "Copy your request:" : "انسخ طلبك:",
-      request
-    );
+    if (instagramTab) {
+      instagramTab.location.href = instagramURL;
+    }
+
+    notify(language === "en"
+      ? "Copy failed. Please copy your details manually."
+      : "تعذّر النسخ. يرجى نسخ التفاصيل يدوياً.");
+
+  }
+});
+
+/* OPTIONAL AMBIENT SOUND */
+
+let audioContext = null;
+let oscillator = null;
+let gainNode = null;
+let soundOn = false;
+
+$("#soundBtn").addEventListener("click", async () => {
+  if (!soundOn) {
+    try {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+
+      if (!AudioContextClass) throw new Error("Audio unavailable");
+
+      audioContext = new AudioContextClass();
+      await audioContext.resume();
+
+      oscillator = audioContext.createOscillator();
+      gainNode = audioContext.createGain();
+
+      oscillator.type = "sine";
+      oscillator.frequency.value = 110;
+
+      gainNode.gain.value = 0.006;
+
+      oscillator.connect(gainNode);
+      gainNode.connect(audioContext.destination);
+
+      oscillator.start();
+
+      soundOn = true;
+
+      $("#soundBtn").innerHTML =
+        '<i class="fa-solid fa-volume-high"></i>';
+
+    } catch (error) {
+      notify(language === "en"
+        ? "Audio is not supported in this browser."
+        : "الصوت غير مدعوم في هذا المتصفح.");
+    }
+
+  } else {
+    if (oscillator) {
+      oscillator.stop();
+      oscillator = null;
+    }
+
+    if (audioContext) {
+      await audioContext.close();
+      audioContext = null;
+    }
+
+    soundOn = false;
+
+    $("#soundBtn").innerHTML =
+      '<i class="fa-solid fa-volume-xmark"></i>';
   }
 });
 </script>
